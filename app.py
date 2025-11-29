@@ -3,6 +3,7 @@ from flask import Flask, render_template, request, redirect, url_for, flash, ses
 from werkzeug.utils import secure_filename
 from datetime import datetime
 import sqlite3, os
+from markupsafe import Markup
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "change-this-secret"
@@ -71,6 +72,12 @@ def init_db():
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
+
+@app.template_filter('nl2br')
+def nl2br(value):
+    if not value:
+        return ""
+    return Markup(value.replace("\n", "<br>"))
 
 @app.route("/login", methods=["GET","POST"])
 def login():

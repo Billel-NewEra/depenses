@@ -10,8 +10,14 @@
     </form>
   </div>
 </div>
+
 <p class="text-muted mb-1"><strong>Titre :</strong> {{ avance.titre }}</p>
-<p class="text-muted"><strong>Description :</strong> {{ avance.description }}</p>
+
+<p class="text-muted">
+  <strong>Description :</strong><br>
+  {{ avance.description | nl2br }}
+</p>
+
 <div class="row g-3">
   <div class="col-md-6">
     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -26,7 +32,7 @@
           <tr>
             <td>{{ v.date_enregistrement }}</td>
             <td>{{ '%.2f'|format(v.montant) }}</td>
-            <td>{{ v.commentaire or '' }}</td>
+            <td>{{ v.commentaire or '' | nl2br }}</td>
             <td class="text-end">
               <a href="{{ url_for('edit_versement', versement_id=v.id) }}" class="btn btn-sm btn-warning">✏️</a>
               <form method="POST" action="{{ url_for('delete_versement', versement_id=v.id) }}" class="d-inline"
@@ -42,6 +48,7 @@
       </table>
     </div>
   </div>
+
   <div class="col-md-6">
     <div class="d-flex justify-content-between align-items-center mb-2">
       <h5>Dépenses</h5>
@@ -54,7 +61,7 @@
           {% for d in depenses %}
           <tr>
             <td>{{ d.date_enregistrement }}</td>
-            <td>{{ d.description }}</td>
+            <td>{{ d.description | nl2br }}</td>
             <td>{{ '%.2f'|format(d.montant) }}</td>
             <td>
               {% if d.justificatif %}
@@ -79,7 +86,9 @@
     </div>
   </div>
 </div>
+
 <hr>
+
 <div class="row text-center">
   <div class="col">
     <div class="text-muted">Total avancé</div>
